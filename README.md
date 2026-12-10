@@ -41,8 +41,6 @@ Python 3 with `numpy`, `scipy`, `pandas`, `matplotlib`, `seaborn` and `jupyter`.
 
 1. `fig2_b_c.ipynb` needs no input data.
 2. `FigE.ipynb` and `swarm.ipynb` run on sweep folders (`parameters.csv`, `shared_parameters.csv`, `peak_df.csv`).
-   Generate a folder with `run_all_simulations` then `process_all_peaks` in `sims_and_peaks.py`.
-   The sweep folders are not stored in this repository because of their size.
    The sweep used for the revisions is `sims_sweep_notebook_extended`.
 3. `supp_c.ipynb` runs from `chip_summary.csv`, which is in this repository.
 
