@@ -48,12 +48,6 @@ Python 3 with `numpy`, `scipy`, `pandas`, `matplotlib`, `seaborn` and `jupyter`.
 
 Figures are written to `plots/`.
 
-## Units and definitions
-
-- Rates in `sims_and_peaks.py` runs are per hour for the sweeps, per day in `fig1E_F_cell.py`.
-- Protein half-life is ln2 / b_F.
-- Methylation timescale is ln2 / gamma in Fig 1H and Fig S3C. In `fig1I_swarm_cell.py` it is 1 / gamma.
-
 ## Citation
 
 If you use this code, please cite the paper above.
