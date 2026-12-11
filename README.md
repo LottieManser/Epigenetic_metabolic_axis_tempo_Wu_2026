@@ -21,15 +21,17 @@ Species values (Foxp1 peak to final pseudotime point): mouse 2.7, ferret 13.0, h
 
 | File | What it does |
 |---|---|
-| `sims_and_peaks.py` | The ODE model, simulation runners and peak extraction (`run_simulation`, `extract_peaks`, `run_all_simulations`, `process_all_peaks`). |
-| `fig_1a.ipynb` | Fig 1A. |
-| `fig2_b_c.ipynb` | Example simulation of F, B and Z, and duration against protein half-life (static methylation; panels b and c of the model figure, Fig 1E and 1F in the supplementary). |
-| `FigE.ipynb` | Duration over protein half-life and methylation timescale, with the species measurements (panel e, Fig 1H). |
-| `swarm.ipynb` | Duration against methylation timescale for Latin hypercube parameter sets, coloured by mean G (panel f, Fig 1I). |
-| `supp_c.ipynb` | Fit of the methylation rate gamma to the ChIP data, R0 fixed at 0.8 (Fig S3C). |
-| `chip_summary.csv` | Mean, SD, lower and upper ChIP signal per species and timepoint, used by `supp_c.ipynb`. |
+| `scripts/sims_and_peaks.py` | The ODE model, simulation runners and peak extraction (`run_simulation`, `extract_peaks`, `run_all_simulations`, `process_all_peaks`). |
+| `fig_1a.ipynb` | Fig 1a-c: pseudotime expression profiles of FOXP1, BRN2 and ZBTB20 and the reference expression trajectories. Needs the three files in `single_cell_data/`. |
+| `fig2_b_c.ipynb` | Fig 2b,c: example simulation of F, B and Z, and duration against protein half-life (static methylation). |
+| `FigE.ipynb` | Fig 2e: duration over protein half-life and methylation timescale (ln2/gamma), with the species measurements. Reads `sims_sweep_notebook_extended/`. |
+| `swarm.ipynb` | Fig 2f: duration against methylation timescale for Latin hypercube parameter sets, coloured by mean G. Simulates its own runs (fixed seed) and saves the parameter and output table and a settings file. |
+| `supp_c.ipynb` | Fig S3c: fit of the methylation rate gamma to the ChIP data (R0 fixed at 0.8). Reads `chip_data/` and writes `chip_summary.csv`. |
+| `chip_data/` | H3K27me3 ChIP signal per library and peak for mouse, ferret and human. |
+| `sims_sweep_notebook_extended/` | Parameters and peak times of the sweep behind Fig 2e. |
+| `single_cell_data/` | Progenitor pseudotime expression tables (`mouse_progenitor_expression.txt`, `Ferret_progenitor_expression.txt`, `human_progenitor_expression.txt`). |
 
-The notebooks import `sims_and_peaks`, so keep `sims_and_peaks.py` in the same folder or add its folder to `sys.path`.
+The notebooks import `sims_and_peaks` from `scripts/`; run them from the repository root.
 
 ## Requirements
 
@@ -39,12 +41,19 @@ Python 3 with `numpy`, `scipy`, `pandas`, `matplotlib`, `seaborn` and `jupyter`.
 
 ## Reproducing the figures
 
-1. `fig2_b_c.ipynb` needs no input data.
-2. `FigE.ipynb` and `swarm.ipynb` run on sweep folders (`parameters.csv`, `shared_parameters.csv`, `peak_df.csv`).
-   The sweep used for the revisions is `sims_sweep_notebook_extended`.
-3. `supp_c.ipynb` runs from `chip_summary.csv`, which is in this repository.
+Run each notebook from the repository root. Figures are written to `plots/`.
 
-Figures are written to `plots/`.
+1. `fig2_b_c.ipynb` needs no input data.
+2. `swarm.ipynb` needs no input data. It uses a fixed random seed and writes `fig1I_parameters_outputs.csv` and `fig1I_run_settings.json` (Source Data for Fig 2f).
+3. `FigE.ipynb` reads `sims_sweep_notebook_extended/`.
+4. `supp_c.ipynb` reads `chip_data/` and `single_cell_data/`.
+5. `fig_1a.ipynb` reads `single_cell_data/`.
+
+## Units and definitions
+
+- Rates in the sweeps are per hour; in `fig2_b_c.ipynb` they are per day.
+- Protein half-life is ln2 / b_F.
+- Methylation timescale is ln2 / gamma everywhere (the half-life of the linearised decay).
 
 ## Citation
 
