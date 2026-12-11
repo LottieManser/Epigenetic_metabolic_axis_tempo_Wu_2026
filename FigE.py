@@ -7,22 +7,29 @@ import matplotlib.pyplot as plt
 from scipy.interpolate import griddata
 from matplotlib.ticker import MultipleLocator
 
-# ---------------- data: your revisions sweep folder ----------------
+# Fig 2e: genetic program duration over protein half-life and methylation timescale.
+# Run from the repository root:  python FigE.py   (writes plots/contour_with_targets_REVISIONS.pdf)
+
+# ---------------- data: the sweep behind Fig 2e (parameters.csv, peak_df.csv, shared_parameters.csv) ----------------
 sims_folder = 'sims_sweep'
 os.makedirs('plots', exist_ok=True)
 
-# F-Z lags (minutes of pseudotime -> days)
+# Species durations: Foxp1 peak to final available pseudotime point, in minutes of pseudotime, converted to days.
+# (mouse 5300-1400, ferret 23000-4250, human 66000-14000; these are the F-Z lags of the reference trajectories)
 mouse_time_days  = (5300 - 1400) / (60 * 24)
 ferret_time_days = (23000 - 4250) / (60 * 24)
 human_time_days  = (66000 - 14000) / (60 * 24)
 
+# Measured values. Protein half-lives: literature (mean +/- SD, hours, converted to days); ferret has none.
+# Methylation timescale = ln2/gamma from the S3C ChIP fit (supp_c.py), as (lower, estimate, upper).
+# The lower and upper values are +/- 1 SE of gamma transformed to ln2/gamma, not 95% limits.
 targets = {
     'Mouse':  {'protein_half_life_days': ((7.8-1.6)/24, 7.8/24, (7.8+1.6)/24),
-               'meth_ci_days': (0.357875, 0.523537, 0.974754)},
+               'meth_ci_days': (0.236, 0.349, 0.675)},
     'Ferret': {'protein_half_life_days': None,
-               'meth_ci_days': (1.347785, 1.830178, 2.850368)},
+               'meth_ci_days': (1.195, 1.612, 2.477)},
     'Human':  {'protein_half_life_days': ((19.3-5.2)/24, 19.3/24, (19.3+5.2)/24),
-               'meth_ci_days': (3.542422, 4.432587, 5.920276)},
+               'meth_ci_days': (3.603, 4.501, 5.995)},
 }
 
 parameters_df = pd.read_csv(os.path.join(sims_folder, 'parameters.csv'))
@@ -51,7 +58,7 @@ print('dynamic sims:', len(dyn), '| parameter sets:', dyn['set_id_base_params'].
       if 'set_id_base_params' in dyn else 'n/a')
 print(dyn[['d_1', 'gamma']].nunique().to_dict(), '| rejected (lag = 0):', int((dyn['time_to_finish_days'] == 0).sum()))
 
-# ---------------- contour (your plotting code, unchanged apart from the lag values above) ----------------
+# ---------------- contour ----------------
 species_markers = {'Mouse': 'D', 'Human': 'x'}
 log_times = {np.log10(mouse_time_days): 'Mouse',
              np.log10(ferret_time_days): 'Ferret',
@@ -107,5 +114,3 @@ ax.legend(handles=handles, title='Experimental measurement', fontsize=8)
 plt.tight_layout()
 fig.savefig('./plots/contour_with_targets_REVISIONS.pdf', format='pdf', transparent=True)
 plt.show()
-
-
